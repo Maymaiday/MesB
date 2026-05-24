@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>MesB · MessageBee</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="bg-hex"></div>
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="bee">🐝</div>
+            <div>
+                <div class="brand-title">MesB</div>
+                <div class="brand-subtitle">MessageBee · 智能情报订阅系统</div>
+            </div>
+        </div>
+
+        <nav>
+            {% if session.get("user_id") %}
+            <a href="{{ url_for('dashboard') }}">首页</a>
+            <a href="{{ url_for('logout') }}">退出</a>
+            {% else %}
+            <a href="{{ url_for('login') }}">登录</a>
+            <a href="{{ url_for('register') }}">注册</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="page">
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        <div class="flash-box">
+            {% for message in messages %}
+            <div>{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+</body>
+
+</html>

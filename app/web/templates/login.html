@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="auth-layout">
+    <div class="hero-card">
+        <div class="hero-bee">🐝</div>
+        <h1>欢迎使用 MesB</h1>
+        <p>一个基于大模型的科研与技术情报自动生成系统。</p>
+        <div class="hero-tags">
+            <span>AI关键词扩展</span>
+            <span>日报/周报生成</span>
+            <span>邮件自动推送</span>
+        </div>
+    </div>
+
+    <div class="form-card">
+        <h2>登录账号</h2>
+        <p class="muted">进入你的智能情报订阅空间</p>
+
+        <form method="post">
+            <label>用户名</label>
+            <input type="text" name="username" placeholder="请输入用户名">
+
+            <label>密码</label>
+            <input type="password" name="password" placeholder="请输入密码">
+
+            <button type="submit" class="primary-btn">登录</button>
+        </form>
+
+        <p class="bottom-text">
+            还没有账号？
+            <a href="{{ url_for('register') }}">去注册</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

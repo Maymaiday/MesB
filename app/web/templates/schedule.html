@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel schedule-panel">
+    <h1>设置推送计划</h1>
+    <p class="muted">订阅方向：{{ topic }}</p>
+
+    <div class="keyword-box preview-keywords">
+        {% for kw in keywords %}
+        <span>{{ kw }}</span>
+        {% endfor %}
+    </div>
+
+    <form method="post" class="schedule-form">
+        <label>接收邮箱</label>
+        <input type="email" name="send_email" value="{{ user['email'] }}">
+
+        <label>报告类型</label>
+        <select name="report_type">
+            <option value="daily">日报</option>
+            <option value="weekly" selected>周报</option>
+        </select>
+
+        <label>每周发送日期</label>
+        <select name="send_weekday">
+            <option value="Monday">周一</option>
+            <option value="Tuesday">周二</option>
+            <option value="Wednesday">周三</option>
+            <option value="Thursday">周四</option>
+            <option value="Friday">周五</option>
+            <option value="Saturday">周六</option>
+            <option value="Sunday">周日</option>
+        </select>
+
+        <label>发送时间</label>
+        <input type="time" name="send_time" value="09:00">
+
+        <button type="submit" class="primary-btn">保存订阅</button>
+    </form>
+</section>
+{% endblock %}

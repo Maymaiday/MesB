@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="dashboard-header">
+    <div>
+        <h1>你好，{{ user["username"] }}</h1>
+        <p>输入你想关注的方向，MesB 会调用 AI 生成关键词词库。</p>
+    </div>
+    <div class="status-card">
+        <div class="status-num">{{ subscriptions|length }}</div>
+        <div class="status-label">当前订阅</div>
+    </div>
+</section>
+
+<section class="main-grid">
+    <div class="panel large-panel">
+        <h2>创建新的情报订阅</h2>
+        <p class="muted">例如：水下机器人、具身智能、半导体自动化、AIGC、机器人视觉。</p>
+
+        <form method="post" action="{{ url_for('expand') }}" class="topic-form">
+            <label>关注领域</label>
+            <input type="text" name="topic" placeholder="请输入你想订阅的研究或行业方向">
+            <button type="submit" class="primary-btn">让 AI 扩展关键词</button>
+        </form>
+
+        <div class="flow">
+            <div>输入领域</div>
+            <span>→</span>
+            <div>AI扩展关键词</div>
+            <span>→</span>
+            <div>用户确认</div>
+            <span>→</span>
+            <div>定时邮件推送</div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>系统能力</h2>
+        <div class="ability-list">
+            <div>
+                <strong>📡 多源信息采集</strong>
+                <p>RSS、arXiv、GitHub、技术新闻。</p>
+            </div>
+            <div>
+                <strong>🧠 AI 内容归纳</strong>
+                <p>调用大模型生成摘要和趋势分析。</p>
+            </div>
+            <div>
+                <strong>📧 邮件推送</strong>
+                <p>支持日报或周报发送到指定邮箱。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="panel subscription-panel">
+    <h2>我的订阅</h2>
+
+    {% if subscriptions %}
+    <div class="sub-list">
+        {% for sub in subscriptions %}
+        <div class="sub-card">
+            <div class="sub-top">
+                <div>
+                    <h3>{{ sub["topic"] }}</h3>
+                    <p>{{ sub["report_type"] }} · {{ sub["send_weekday"] }} · {{ sub["send_time"] }}</p>
+                </div>
+
+                <form method="post" action="{{ url_for('delete_subscription', sub_id=sub['id']) }}">
+                    <button class="delete-btn" type="submit">删除</button>
+                </form>
+            </div>
+
+            <div class="keyword-box">
+                {% for kw in sub["keywords"]|load_keywords %}
+                <span>{{ kw }}</span>
+                {% endfor %}
+            </div>
+
+            <p class="email-line">发送到：{{ sub["send_email"] }}</p>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-box">
+        还没有订阅。先创建一个关注领域。
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel confirm-panel">
+    <h1>AI 已为「{{ topic }}」生成关键词</h1>
+    <p class="muted">你可以保留、删除或手动新增关键词。确认后会加入匹配词库。</p>
+
+    <form method="post">
+        <div class="keyword-select-grid">
+            {% for kw in keywords %}
+            <label class="keyword-item">
+                <input type="checkbox" name="keywords" value="{{ kw }}" checked>
+                <span>{{ kw }}</span>
+            </label>
+            {% endfor %}
+        </div>
+
+        <label>手动新增关键词</label>
+        <input type="text" name="extra_keywords" placeholder="多个关键词用逗号分隔，例如：AUV导航, underwater SLAM">
+
+        <div class="button-row">
+            <button type="submit" name="action" value="confirm" class="primary-btn">确认加入词库</button>
+            <button type="submit" name="action" value="regen" class="secondary-btn">重新生成</button>
+            <a href="{{ url_for('dashboard') }}" class="link-btn">返回</a>
+        </div>
+    </form>
+</section>
+{% endblock %}
